@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalEase SEO Solutions | AI-Powered Legal Marketing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --black-brown: #4d3b2b;
+            --brown-md: #A57B5B;
+            --brown-lg: #baa17f;
+            --brown-muted: #F5ECDB;
+            --accent: #e0c097;
+            --text: #4B3621;
+            --card-bg: rgba(107, 78, 53, 0.15);
+            --border: #987e5d;
+            --shadow: rgba(34, 22, 15, 0.10);
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: var(--black-brown);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        .brand {
+            color: var(--accent);
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            letter-spacing: 1px;
+            margin-right: 2rem;
+        }
+        .brand:hover {
+            color: var(--brown-lg);
+        }
+        .nav-links {
+            display: flex;
+            gap: 1rem; /* smaller gap */
+            align-items: center;
+        }
+        .nav-link {
+            color: var(--brown-muted);
+            text-decoration: none;
+            padding: 0.34rem 0.7rem; /* smaller padding */
+            border-radius: 8px;
+            background: rgba(165, 123, 91, 0.25);
+            transition: background 0.3s, color 0.3s, transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s;
+            position: relative;
+            font-weight: 500;
+            box-shadow: 0 1px 4px rgba(34,22,15,0.08);
+            display: inline-block;
+            font-size: 0.97rem; /* smaller font */
+        }
+        .nav-link:hover {
+            background: var(--accent);
+            color: var(--black-brown);
+            transform: translateY(-6px) scale(1.06);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+        .nav-link.home {
+            font-weight: normal;
+            color: var(--brown-muted);
+        }
+        .nav-link.seo {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            background: var(--brown-md);
+            font-size: 0.97rem; /* match other nav-link */
+            padding: 0.34rem 0.7rem; /* match other nav-link */
+        }
+        .nav-link.seo:hover {
+            background: var(--brown-lg);
+            color: var(--black-brown);
+            transform: translateY(-6px) scale(1.06);
+            box-shadow: 0 8px 24px var(--shadow);
+        }
+        .nav-link.active { }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: var(--black-brown);
+            overflow-x: hidden;
+        }
+        .seo-hero {
+            padding: 4rem 1.5rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 2rem auto;
+            background: rgba(150, 99, 54, 0.13);
+            border-radius: 0.75rem;
+            backdrop-filter: saturate(160%) blur(10px);
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 28px var(--shadow);
+        }
+        .seo-hero-flex {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .seo-hero-img {
+            width: 160px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        .seo-hero h1 {
+            margin-bottom: 0;
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+        .seo-hero p {
+            font-size: 1.25rem;
+            color: var(--brown-muted);
+            margin: 0.75rem 0;
+            letter-spacing: 0.4px;
+        }
+        .seo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+        .seo-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px var(--shadow);
+            transition: box-shadow 0.3s, transform 0.27s cubic-bezier(.22,1,.36,1);
+            text-align: center;
+        }
+        .seo-card:hover {
+            box-shadow: 0 24px 48px var(--shadow);
+            transform: translateY(-14px) scale(1.03);
+            z-index: 2;
+        }
+        .seo-card img {
+            width: 160px;
+            height: auto;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        .seo-card h3 {
+            color: var(--brown-lg);
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            letter-spacing: 1px;
+            text-align: left;
+        }
+        .seo-card p {
+            color: var(--brown-muted);
+            text-align: left;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: flex-start;
+                gap: 0.5rem;
+            }
+            .nav-link,
+            .nav-link.seo {
+                padding: 0.28rem 0.55rem;
+                font-size: 0.88rem;
+            }
+            .seo-hero h1 {
+                font-size: 1.1rem;
+            }
+            .seo-hero {
+                padding: 2rem 1rem;
+            }
+            .seo-hero-flex {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .seo-hero-img {
+                width: 120px;
+            }
+            .seo-card img {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <a href="#" class="brand">LegalEase</a>
+    <div class="nav-links">
+        <a href="Home.html" class="nav-link home">Home</a>
+        <a href="AI.html" class="nav-link">AI</a>
+        <a href="Lagal.html" class="nav-link">Label</a>
+        <a href="SEO.html" class="nav-link seo">SEO</a>
+        <a href="Blog.html" class="nav-link">Blog</a>
+    </div>
+</nav>
+<section class="seo-hero">
+    <div class="seo-hero-flex">
+        <img src="ai_training.jpg" alt="AI Training" class="seo-hero-img"/>
+        <h1>AI-Driven SEO for Legal Success</h1>
+    </div>
+    <p>Enhance your online presence with our intelligent legal SEO solutions</p>
+</section>
+<div class="seo-grid">
+    <div class="seo-card">
+        <img src="seo_opt.jpg" alt="SEO Optimization Icon"/>
+        <h3>Keyword Strategy</h3>
+        <p>AI-optimized legal keyword research and implementation for targeted visibility</p>
+    </div>
+    <div class="seo-card">
+        <img src="copt.jpg" alt="Content Optimization"/>
+        <h3>Content Optimization</h3>
+        <p>Machine learning-powered content analysis and improvement suggestions</p>
+    </div>
+    <div class="seo-card">
+        <img src="audits.jpg" alt="Technical Audits"/>
+        <h3>Technical Audits</h3>
+        <p>Comprehensive website health checks with automated fixing recommendations</p>
+    </div>
+    <div class="seo-card">
+        <img src="cop_analysis.jpg" alt="Competitor Analysis"/>
+        <h3>Competitor Analysis</h3>
+        <p>AI-driven insights into competitor strategies and market positioning</p>
+    </div>
+    <div class="seo-card">
+        <img src="key.jpg" alt="Local SEO"/>
+        <h3>Local SEO</h3>
+        <p>Geo-targeted optimization for law firms and local legal practices</p>
+    </div>
+    <div class="seo-card">
+        <img src="Performance_track.jpg" alt="Performance Tracking"/>
+        <h3>Performance Tracking</h3>
+        <p>Real-time analytics dashboard with AI-powered insights and predictions</p>
+    </div>
+</div>
+</body>
+</html>

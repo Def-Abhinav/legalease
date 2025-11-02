@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>LegalEase</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #5D473A 0%, #33261B 100%);
+    color: #f5efe4;
+    height: 100vh;
+    max-width: 800px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 600px;
+    box-shadow: 0 0 20px rgba(66, 153, 225, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  header {
+    text-align: center;
+    padding: 25px 15px 15px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #a78862;
+    border-bottom: 2px solid #7e6151;
+    background: rgba(141, 110, 99, 0.08);
+    position: relative;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #a78862, transparent);
+  }
+  main {
+    flex-grow: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  label {
+    font-weight: 600;
+    color: #a78862;
+    margin-bottom: 5px;
+  }
+  .textarea-container {
+    position: relative;
+  }
+  textarea {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    background-color: #111;
+    color: #f5efe4;
+    font-size: 1rem;
+    resize: none;
+    box-shadow: 0 4px 12px rgba(60, 60, 60, 0.18);
+    transition: all 0.3s ease;
+  }
+  textarea:focus {
+    outline: none;
+    box-shadow: 0 0 15px #a78862, inset 0 0 10px rgba(60, 60, 60, 0.09);
+    background-color: #161616;
+    border-color: #a78862;
+  }
+  .clear-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #a78862;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(141, 110, 99, 0.32);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .clear-btn:hover {
+    background: #7e6151;
+    box-shadow: 0 4px 12px rgba(141, 110, 99, 0.5);
+    transform: scale(1.1);
+  }
+  .input-controls {
+    display: flex;
+    gap: 10px;
+  }
+  button {
+    flex-grow: 1;
+    background: linear-gradient(45deg, #7e6151, #a78862);
+    border: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(141, 110, 99, 0.32);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.13), transparent);
+    transition: left 0.5s;
+  }
+  button:hover {
+    background: linear-gradient(45deg, #a78862, #7e6151);
+    box-shadow: 0 8px 25px rgba(141, 110, 99, 0.42);
+    transform: translateY(-2px);
+  }
+  button:hover::before {
+    left: 100%;
+  }
+  #response {
+    flex-grow: 1;
+    background-color: #111;
+    border-radius: 10px;
+    padding: 18px;
+    padding-right: 12px;
+    overflow-y: auto;
+    font-size: 1.05rem;
+    white-space: pre-wrap;
+    color: #f5efe4;
+    box-shadow: inset 0 0 15px rgba(60, 60, 60, 0.28);
+    min-height: 220px;
+    max-height: 700px;
+    border: 1px solid #333;
+    transition: box-shadow 0.3s ease;
+    position: relative;
+  }
+  #response:hover {
+    box-shadow: inset 0 0 20px rgba(60, 60, 60, 0.4);
+  }
+  .lang-toggle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #7e6151;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    color: #f5efe4;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(85, 56, 41, 0.32);
+    transition: all 0.3s ease;
+    z-index: 10;
+  }
+  .lang-toggle:hover {
+    background: #473627;
+    box-shadow: 0 4px 12px rgba(85, 56, 41, 0.5);
+  }
+  footer {
+    text-align: center;
+    padding: 12px;
+    font-size: 0.85rem;
+    color: #a78862;
+    border-top: 1px solid #7e6151;
+    background: rgba(93, 71, 58, 0.27);
+  }
+  #response::-webkit-scrollbar {
+    width: 6px;
+  }
+  #response::-webkit-scrollbar-track {
+    background: #111;
+  }
+  #response::-webkit-scrollbar-thumb {
+    background: #a78862;
+    border-radius: 3px;
+  }
+  #response::-webkit-scrollbar-thumb:hover {
+    background: #7e6151;
+  }
+</style>
+</head>
+<body>
+<header>LegalEase</header>
+<main>
+  <div class="input-group">
+    <label for="inputPrompt">Enter your prompt:</label>
+    <div class="textarea-container">
+      <textarea id="inputPrompt" placeholder="Type your question or command here..." autocomplete="off"></textarea>
+      <button class="clear-btn" id="clearBtn" title="Clear prompt">×</button>
+    </div>
+  </div>
+  <div class="input-controls">
+    <button id="submitBtn">Submit</button>
+  </div>
+  <div id="response">
+    <button class="lang-toggle" id="langToggle">EN</button>
+    Your response will appear here...
+  </div>
+</main>
+<footer>&copy; 2024 LegalEase</footer>
+<script>
+  const intents = {
+    "intents": [
+        {
+          "tag": "greetings",
+          "patterns": ["hey", "good day", "hello", "hi", "namaste"],
+          "responses": ["Hello", "Hey", "What can I do for you?", "How can I help you?", "Namaste"]
+        },
+        {
+          "tag": "police_fir",
+          "patterns": [
+            "How do I file an FIR?",
+            "What is the process to register an FIR?",
+            "Can you tell me how to lodge an FIR?",
+            "How to report a crime to the police?",
+            "Where do I go to file an FIR?"
+          ],
+          "responses": [
+            "You can file an FIR at the local police station by providing details of the incident. The police are obligated to register it.",
+            "To register an FIR, visit the nearest police station and give details of the crime. You can also file it online in some states.",
+            "Filing an FIR is your right under the Indian Constitution. Visit the police station or use online portals available."
+          ]
+        },
+        {
+          "tag": "police_rights",
+          "patterns": [
+            "What are my rights if I am arrested?",
+            "Can police arrest me without a warrant?",
+            "What to do if police harass me?",
+            "Do the police need a warrant to arrest?",
+            "Tell me about my rights during police interrogation"
+          ],
+          "responses": [
+            "You have the right to remain silent and the right to consult a lawyer when arrested.",
+            "Police can arrest without a warrant only under specific circumstances defined by law.",
+            "If you face police harassment, you can file a complaint with higher authorities or approach the court.",
+            "During interrogation, you have the right to not self-incriminate and to be treated humanely."
+          ]
+        },
+        {
+          "tag": "financial_loan",
+          "patterns": [
+            "What happens if I default on my loan?",
+            "Can a bank seize my property for unpaid loan?",
+            "How can I negotiate a loan settlement?",
+            "Tell me about loan recovery laws in India",
+            "What are my rights as a loan borrower?"
+          ],
+          "responses": [
+            "If you default on a loan, the bank can initiate recovery proceedings including seizing collateral.",
+            "A bank can seize property if it is mortgaged against the loan and legal procedures are followed.",
+            "You can negotiate loan settlements by communicating with the lender, sometimes through legal help.",
+            "Loan recovery laws protect both lenders and borrowers and ensure fair practices are followed."
+          ]
+        },
+        {
+          "tag": "financial_fraud",
+          "patterns": [
+            "What to do if I am a victim of financial fraud?",
+            "How can I report financial fraud?",
+            "Who investigates financial scams in India?",
+            "Tell me about laws against financial fraud",
+            "What is the punishment for financial fraud?"
+          ],
+          "responses": [
+            "If you are a victim of financial fraud, report it immediately to police and financial authorities.",
+            "Financial fraud cases can be reported at the police station or via cyber crime cells.",
+            "Agencies like Economic Offences Wing and Enforcement Directorate investigate financial frauds.",
+            "Financial fraud is punishable under various acts including the Indian Penal Code and Prevention of Corruption Act."
+          ]
+        },
+        {
+          "tag": "police_arrest_procedure",
+          "patterns": [
+            "What is the legal procedure for arrest?",
+            "Can police keep me in custody without charging?",
+            "How long can police keep someone detained?",
+            "What is the role of magistrate in arrest?",
+            "Explain the arrest rights under Indian law"
+          ],
+          "responses": [
+            "Police must follow the procedure laid down in the Criminal Procedure Code when arresting anyone.",
+            "Police can keep you detained for up to 24 hours without producing you before a magistrate.",
+            "You must be presented to a magistrate within 24 hours of arrest as per Indian law.",
+            "A magistrate reviews the legality of the arrest and can grant bail if applicable."
+          ]
+        },
+        {
+          "tag": "financial_bankruptcy",
+          "patterns": [
+            "What is the process of declaring bankruptcy?",
+            "How does insolvency resolution work in India?",
+            "Can I start a fresh after bankruptcy?",
+            "What are my legal rights under bankruptcy laws?",
+            "Explain the Insolvency and Bankruptcy Code"
+          ],
+          "responses": [
+            "Bankruptcy proceedings in India are governed by the Insolvency and Bankruptcy Code, 2016.",
+            "You can initiate insolvency resolution by applying to the National Company Law Tribunal.",
+            "After bankruptcy, you may be eligible for a fresh start once obligations are settled as per law.",
+            "The Code aims to resolve insolvency efficiently while protecting the interests of all stakeholders."
+          ]
+        },
+        {
+            "tag": "arrest_rights_hinglish",
+            "patterns": [
+              "Police bina warrant arrest kar sakti hai kya?",
+              "Arrest hone pe kya rights hote hain?",
+              "Police kuch bhi poochh sakti hai kya?",
+              "Mujhe arrest kiya gaya to kya karna chahiye?",
+              "Kya main lawyer bula sakta hoon?"
+            ],
+            "responses": [
+              "Aapko arrest hone par lawyer se milne ka right hai, aur aap chup reh sakte ho.",
+              "Police sirf specific situations me bina warrant arrest kar sakti hai.",
+              "Aapko 24 ghante ke andar magistrate ke saamne pesh kiya jana chahiye."
+            ]
+          },
+          {
+            "tag": "police_fir_hinglish",
+            "patterns": [
+              "FIR kaise file karte hain?",
+              "Police complaint register karni hai",
+              "Online FIR file kar sakte hain kya?",
+              "Crime report karna hai",
+              "FIR lodge karne ka process kya hai?",
+              "Mujhe complaint likhwani hai"
+            ],
+            "responses": [
+              "Aap apne nearest police station jaake FIR file kar sakte hain. Kuch states me online bhi option hai.",
+              "FIR file karna aapka right hai. Police mana nahi kar sakti.",
+              "Incident ka detail lekar police station jao, aur wahan FIR likhwao."
+            ]
+          },
+        {
+          "tag": "thank_you",
+          "patterns": ["thanks", "thank you", "thanks a lot", "thank you very much"],
+          "responses": ["You're welcome!", "Glad I could help.", "Anytime!", "Happy to assist you."]
+        },
+        {
+          "tag": "goodbye",
+          "patterns": ["bye", "goodbye", "see you", "take care", "exit"],
+          "responses": ["Goodbye!", "Take care!", "See you soon!", "Have a nice day!"]
+        }
+      ]
+  };
+
+  const input = document.getElementById('inputPrompt');
+  const submitBtn = document.getElementById('submitBtn');
+  const responseDiv = document.getElementById('response');
+  const clearBtn = document.getElementById('clearBtn');
+
+  let isEnglish = true;
+  let currentResponse = '';
+
+  function getResponseFromIntents(inputText, english = true) {
+    if (!inputText.trim()) return "Please enter a prompt.";
+    inputText = inputText.toLowerCase();
+    for (let intent of intents.intents) {
+      for (let pattern of intent.patterns) {
+        if (inputText.includes(pattern.toLowerCase())) {
+          const responses = intent.responses;
+          return responses[Math.floor(Math.random() * responses.length)];
+        }
+      }
+    }
+    return null;
+  }
+
+  function formatResponseAsBullets(text) {
+    const sentences = text.split(/[.\n]+/).filter(s => s.trim());
+    if (sentences.length > 1) {
+      return '<ul>' + sentences.map(s => '<li>' + s.trim() + '</li>').join('') + '</ul>';
+    }
+    return text;
+  }
+
+  async function translateText(text, targetLanguage) {
+    const API_KEY = "AIzaSyBQqxP0sG7U1Y-P3_eLtwRcReZvjKQ6hgs";
+    const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`;
+    const targetLang = targetLanguage === 'en' ? 'English' : 'Hindi';
+    const prompt = `Translate the following text to ${targetLang}. Only provide the translation, nothing else:\n\n${text}`;
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }]
+        }),
+      });
+      const data = await response.json();
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || text;
+    } catch (error) {
+      console.error("Translation error:", error);
+      return text;
+    }
+  }
+
+  async function getResponseFromAPI(userMessage) {
+    const API_KEY = "AIzaSyBQqxP0sG7U1Y-P3_eLtwRcReZvjKQ6hgs";
+    const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`;
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: userMessage }] }]
+        }),
+      });
+      const data = await response.json();
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response received.";
+    } catch (error) {
+      console.error("API error:", error);
+      return "⚠️ Error: Unable to fetch AI response at the moment.";
+    }
+  }
+
+  function updateLangButton() {
+    const langBtn = document.getElementById('langToggle');
+    if (langBtn) {
+      langBtn.textContent = isEnglish ? 'EN' : 'HI';
+    }
+  }
+
+  function updateResponseDisplay() {
+    const langBtn = document.getElementById('langToggle');
+    responseDiv.innerHTML = '<button class="lang-toggle" id="langToggle">' + (isEnglish ? 'EN' : 'HI') + '</button>' + formatResponseAsBullets(currentResponse);
+  }
+
+  submitBtn.addEventListener('click', async () => {
+    const userInput = input.value.trim();
+    if (!userInput) {
+      responseDiv.innerHTML = '<button class="lang-toggle" id="langToggle">' + (isEnglish ? 'EN' : 'HI') + '</button>Please enter your question first.';
+      updateLangButton();
+      return;
+    }
+    responseDiv.innerHTML = '<button class="lang-toggle" id="langToggle">' + (isEnglish ? 'EN' : 'HI') + '</button>Processing... ⏳';
+
+    const localResponse = getResponseFromIntents(userInput, isEnglish);
+    if (localResponse) {
+      currentResponse = localResponse;
+      setTimeout(() => {
+        updateResponseDisplay();
+      }, 300);
+    } else {
+      const aiResponse = await getResponseFromAPI(userInput);
+      currentResponse = aiResponse;
+      updateResponseDisplay();
+    }
+  });
+
+  document.addEventListener('click', async (e) => {
+    if (e.target.id === 'langToggle') {
+      isEnglish = !isEnglish;
+      updateLangButton();
+
+      if (currentResponse) {
+        responseDiv.innerHTML = '<button class="lang-toggle" id="langToggle">' + (isEnglish ? 'EN' : 'HI') + '</button>Translating... ⏳';
+        const translatedResponse = await translateText(currentResponse, isEnglish ? 'en' : 'hi');
+        currentResponse = translatedResponse;
+        updateResponseDisplay();
+      }
+    }
+  });
+
+  clearBtn.addEventListener('click', () => {
+    input.value = '';
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      submitBtn.click();
+    }
+  });
+
+  updateLangButton();
+</script>
+</body>
+</html>

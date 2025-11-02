@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Legal Ease - Front Page</title>
+    <style>
+        /* Reset */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: transparent;
+            color: #ede5df;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -2;
+            background: linear-gradient(135deg,#6e4d39 0%, #d1bfa3 50%, #6e4d39 100%);
+            background-size: 300% 300%;
+            animation: gradientShift 25s ease infinite;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, rgba(60, 45, 30, 0.2) 0%, rgba(50,40,25,0.7) 100%);
+            pointer-events: none;
+            opacity: 0.85;
+        }
+        body {
+            background-image:
+                radial-gradient(circle at 25% 25%, rgba(237,229,223,0.12) 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, rgba(237,229,223,0.12) 1px, transparent 1px),
+                radial-gradient(circle at 50% 50%, rgba(237,229,223,0.10) 1px, transparent 1px);
+            background-size: 100px 100px, 120px 120px, 170px 170px;
+            background-position: 0 0, 25px 25px, 50px 50px;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar: Brand and links left, login right */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #4a3222;
+            padding: 0.75rem 1.25rem;
+            color: #ede5df;
+            z-index: 1000;
+            flex-wrap: wrap;
+            backdrop-filter: saturate(180%) blur(10px);
+            -webkit-backdrop-filter: saturate(180%) blur(10px);
+            box-shadow: 0 1px 3px rgba(20, 10, 7, 0.1);
+            position: relative;
+        }
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            color: #b19077;
+            transition: color 0.3s ease;
+        }
+        .brand:hover, .brand:focus {
+            text-decoration: underline;
+            outline: none;
+            color: #e5bc87;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+        .nav-links a {
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            color: #f5e5d6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .nav-links a:hover, .nav-links a:focus {
+            background-color: rgba(221, 184, 146, 0.13);
+            color: #e5bc87;
+            outline: none;
+        }
+        .login-button {
+            font-weight: 600;
+            padding: 0.45rem 1rem;
+            border-radius: 0.375rem;
+            border: 2px solid #b19077;
+            background-color: transparent;
+            color: #e5bc87;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .login-button:hover, .login-button:focus {
+            background-color: #b19077;
+            color: #432c1a;
+            outline: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 3rem 1.5rem 3rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 2rem auto 0.5rem;
+            background: #554132;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(60, 45, 30, 0.17);
+            border: 1px solid #98795a;
+            color: #ede5df;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #e5bc87;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 1px 4px rgba(74, 50, 34, 0.4);
+        }
+        .hero h1::after {
+            content: "";
+            position: absolute;
+            left: 30%;
+            right: 30%;
+            bottom: -10px;
+            height: 3px;
+            background: #b19077;
+            border-radius: 1.5px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #dbc8b5;
+            margin-top: 1.5rem;
+            text-shadow: 0 1px 3px rgba(74, 50, 34, 0.3);
+        }
+
+        /* Login Forms Wrapper - new container for side-by-side layout */
+        .login-forms-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 2rem auto 3rem;
+            flex-wrap: wrap;
+        }
+
+        /* Login Form Card (shared) */
+        .login-form-container {
+            flex: 1 1 420px;
+            max-width: 480px;
+            padding: 2rem;
+            background: #6e4d39;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(74, 50, 34, 0.18);
+            border: 1px solid #b19077;
+            position: relative;
+            overflow: hidden;
+        }
+        .login-form-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .login-form-header h2 {
+            color: #e5bc87;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            text-shadow: 0 1px 3px rgba(74,50,34,0.19);
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #eddbcc;
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(221,184,146,0.18);
+            border: 1px solid rgba(177, 144, 119, 0.4);
+            border-radius: 0.375rem;
+            color: #ede5df;
+            transition: all 0.3s ease;
+        }
+        .form-control::placeholder {
+            color: #baa58d;
+        }
+        .form-control:focus {
+            outline: none;
+            background: rgba(221,184,146,0.27);
+            border-color: #b19077;
+            box-shadow: 0 0 0 2px rgba(225, 188, 135, 0.13);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 0.75rem;
+            background: #b19077;
+            border: none;
+            border-radius: 0.375rem;
+            color: #432c1a;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+        }
+        .submit-btn:hover, .submit-btn:focus {
+            background: #e5bc87;
+            color: #6e4d39;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(225, 188, 135, 0.15);
+            outline: none;
+        }
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .form-footer a {
+            color: #e5bc87;
+            transition: color 0.3s ease;
+        }
+        .form-footer a:hover, .form-footer a:focus {
+            color: #ede5df;
+            text-decoration: underline;
+            outline: none;
+        }
+
+        @media (max-width: 900px) {
+            .login-forms-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+                margin: 1rem auto 2rem;
+            }
+        }
+
+        /* Ensure consistency with existing elements if there are any global overrides */
+        @media (max-width: 600px) {
+            .brand { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar" aria-label="Primary Navigation">
+        <div class="navbar-left">
+            <a href="Home.html" class="brand" tabindex="0" aria-label="Legal Ease Home">Legal Ease</a>
+            <div class="nav-links" role="menubar" aria-label="Main Navigation Tabs">
+                <a href="Legal.html" role="menuitem" tabindex="0">Legal</a>
+                <a href="AI.html" role="menuitem" tabindex="0">AI</a>
+                <a href="SEO.html" role="menuitem" tabindex="0">SEO</a>
+                <a href="Blog.html" role="menuitem" tabindex="0">Blog</a>
+            </div>
+        </div>
+        <a href="login.html" class="login-button" aria-label="Firm Login">Firm Login</a>
+    </nav>
+
+    <main role="main">
+        <section class="hero" aria-label="Intro">
+            <h1>Welcome to Legal Ease</h1>
+            <p>Your gateway to Legal, AI innovations, SEO strategies, and insightful Blog content.</p>
+        </section>
+
+        <div class="login-forms-wrapper" aria-label="Account logins">
+            <!-- Original login form for New Account Login -->
+            <section class="login-form-container" aria-label="New Account Login">
+                <div class="login-form-header">
+                    <h2>New Account Login</h2>
+                </div>
+                <form action="#" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" name="fullname" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="related-firm">Related Firm</label>
+                        <input type="text" id="related-firm" name="related-firm" class="form-control" placeholder="Enter your related firm" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                    <div class="form-footer">
+                        <a href="#forgot-password">Forgot Password?</a>
+                        <a href="#signup">Sign Up</a>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Lawyer Account Login (new right-hand section) -->
+            <section class="login-form-container" aria-label="Lawyer Account Login">
+                <div class="login-form-header">
+                    <h2>Lawyer Account Login</h2>
+                </div>
+                <form action="#" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="lawyer-fullname">Full Name</label>
+                        <input type="text" id="lawyer-fullname" name="lawyer-fullname" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lawyer-related-firm">Related Firm</label>
+                        <input type="text" id="lawyer-related-firm" name="lawyer-related-firm" class="form-control" placeholder="Enter your related firm" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lawyer-email">Email Address</label>
+                        <input type="email" id="lawyer-email" name="lawyer-email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lawyer-password">Password</label>
+                        <input type="password" id="lawyer-password" name="lawyer-password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                    <div class="form-footer">
+                        <a href="#forgot-password">Forgot Password?</a>
+                        <a href="#signup">Sign Up</a>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
